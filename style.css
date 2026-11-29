@@ -1,0 +1,104 @@
+:root {
+  --bg: #14161f;
+  --card: #1e2130;
+  --text: #f2f2f2;
+  --muted: #9aa0b4;
+  --red: #ED1D24;
+  --gold: #F5C518;
+}
+
+/* page basics */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.page { min-height: 100vh; padding: 22px 28px; max-width: 1500px; margin: 0 auto; }
+
+/* header: logo + title */
+.header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.logo { height: 54px; width: auto; border-radius: 4px; }
+.header h1 { margin: 0; font-size: 34px; }
+.subtitle { color: var(--muted); margin-top: 2px; }
+
+/* hero: Doomsday countdown */
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  flex-wrap: wrap;
+  padding: 30px 36px; margin-bottom: 16px; min-height: 150px;
+  border-radius: 14px; border: 1px solid var(--gold);
+  background:
+    linear-gradient(90deg, rgba(20,22,31,0.88) 0%, rgba(20,22,31,0.15) 50%, rgba(20,22,31,0.55) 100%),
+    url("doomsday_banner.svg") center 35% / cover no-repeat;
+  box-shadow: 0 0 28px rgba(237, 29, 36, 0.25);
+}
+.hero-kicker { color: var(--gold); letter-spacing: 3px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.hero-title { margin: 6px 0 4px; font-size: 46px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.hero-status { color: var(--muted); font-size: 15px; }
+
+.clock { display: flex; gap: 12px; }
+.tile {
+  min-width: 96px; padding: 12px 14px; text-align: center;
+  background: rgba(20, 22, 31, 0.78);
+  border: 1px solid rgba(245, 197, 24, 0.55); border-radius: 12px;
+}
+.tile-num { font-size: 54px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile-label { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin-top: 2px; text-transform: uppercase; }
+
+/* cards (shared look) */
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* controls: dropdown + clear button */
+.controls { display: flex; gap: 24px; align-items: flex-end; margin-bottom: 16px; }
+.control-main { flex: 1; }
+.control-label { color: var(--muted); margin-bottom: 6px; }
+.btn {
+  background: var(--red); color: #fff; border: none; border-radius: 8px;
+  padding: 10px 16px; cursor: pointer; font-size: 14px;
+}
+.btn:hover { filter: brightness(1.15); }
+
+/* number cards (BANs) */
+.ban-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 10px; }
+.ban { text-align: center; }
+.ban-label { color: var(--muted); font-size: 13px; }
+.ban-value { font-size: 32px; font-weight: 700; color: var(--gold); margin-top: 2px; }
+
+.view-note { color: var(--muted); margin: 4px 0 10px 4px; font-size: 14px; }
+
+/* chart grids */
+.grid { display: grid; gap: 16px; margin-bottom: 16px; }
+.grid-top { grid-template-columns: 2fr 1fr; }
+.grid-bottom { grid-template-columns: 1fr 1fr; }
+.graph { height: 430px; }
+.grid-bottom .graph { height: 520px; }
+
+/* the verdict */
+.verdict { border-left: 5px solid var(--gold); padding: 22px 28px; margin-bottom: 16px; }
+.verdict-kicker { color: var(--gold); letter-spacing: 3px; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.verdict-body { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; margin-top: 8px; }
+.verdict-answer h2 { margin: 0 0 8px; font-size: 34px; }
+.verdict-answer p { margin: 0; color: var(--muted); line-height: 1.5; }
+.verdict-points { margin: 0; padding-left: 20px; line-height: 1.7; }
+.verdict-points li { margin-bottom: 4px; }
+.verdict-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+/* footer */
+.footer { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.5; }
+
+/* dropdown */
+.dropdown { color: #111; }
+
+/* small screens */
+@media (max-width: 1000px) {
+  .grid-top, .grid-bottom, .verdict-body { grid-template-columns: 1fr; }
+  .ban-row { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 34px; }
+}

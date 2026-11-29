@@ -1,0 +1,23 @@
+{
+  "dataset_name": "marvel_master.csv (MCU movies dataset)",
+  "source_name": "Kaggle",
+  "source_url": "https://www.kaggle.com/datasets/vanshkumar007/mcu-and-marvel-media-complete-dataset/data",
+  "date_accessed": "November 23, 2026",
+  "downloaded_by": "Group 5",
+  "original_size": "161 rows, 50 columns",
+  "raw_file_edited": false,
+  "changes_made": [
+    "Kept only rows where universe == 'MCU', mcu_phase starts with 'Phase', and revenue_usd > 0 and budget_usd > 0 (37 films).",
+    "Converted rt_score text such as '94%' into the number 94.",
+    "Converted revenue and budget to $ billions; added gross_to_budget = gross / budget.",
+    "Added one row by hand in app.py: Spider-Man: Brand New Day (2026), worldwide gross $2.5239B as of Nov 23, 2026 (The Numbers), budget $0.225B, Rotten Tomatoes 90% (rottentomatoes.com). The data file predates its release. Set ADD_BRAND_NEW_DAY = False to remove it."
+  ],
+  "limitations": [
+    "No release-date column, so films are ordered by year and file order.",
+    "Dollars are not adjusted for inflation.",
+    "Gross / budget ignores marketing costs and the theaters' share, so it is not profit.",
+    "Phase 5 and Phase 6 share one label ('Phase 5/6') in the file.",
+    "One film has no Rotten Tomatoes score.",
+    "Some universe / phase labels in the raw file are unreliable (e.g. Sony films, TV shows), hence the strict filter."
+  ]
+}
