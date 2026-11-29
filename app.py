@@ -396,7 +396,7 @@ app.layout = html.Div(className="page", children=[
     build_verdict(),
 
     html.Div(className="footer", children=[
-        "Data: marvel_master.csv (see data/PROVENANCE.json). Dollars are not adjusted for inflation. "
+        "Dollars are not adjusted for inflation. "
         "Gross ÷ budget ignores marketing costs and the theaters' share, so it is not profit. "
         + (BND_NOTE if ADD_BRAND_NEW_DAY else ""),
     ]),
